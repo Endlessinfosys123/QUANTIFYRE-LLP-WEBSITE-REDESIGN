@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Hero } from "@iris/components/sections/hero";
 import { Problem } from "@iris/components/sections/problem";
 import { Solution } from "@iris/components/sections/solution";
+import { DemoVideoSection } from "@/components/pitch-desk/DemoVideoSection";
 import { ProductTraction } from "@iris/components/sections/product-traction";
 import { CompetitiveAdvantage } from "@iris/components/sections/competitive-advantage";
 import { MarketOpportunity } from "@iris/components/sections/market-opportunity";
@@ -34,6 +35,7 @@ export default function PitchDeskPage() {
         <Hero />
         <Problem />
         <Solution />
+        <DemoVideoSection />
         <ProductTraction />
         <CompetitiveAdvantage />
         <MarketOpportunity />
