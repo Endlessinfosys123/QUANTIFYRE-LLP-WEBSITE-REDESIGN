@@ -35,6 +35,7 @@ async function seed() {
     if (table === 'hero_sections') onConflict = 'page'
     if (table === 'services') onConflict = 'slug'
     if (table === 'about_mission_vision') onConflict = 'type'
+    if (table === 'nav_items') onConflict = 'label'
 
     const { error } = await supabase
       .from(table)

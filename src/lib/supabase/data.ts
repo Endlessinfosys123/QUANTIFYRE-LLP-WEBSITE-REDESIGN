@@ -21,7 +21,29 @@ export const getNavItems = cache(async () => {
     .select('*')
     .eq('is_active', true)
     .order('order_index', { ascending: true });
-  return data || [];
+
+  const items = data && data.length > 0 ? [...data] : [];
+  
+  const hasPitchDesk = items.some((item: any) => 
+    item.href === '/pitch-desk' || item.href === '/pitch-deck' || item.label?.toLowerCase().includes('pitch')
+  );
+
+  if (!hasPitchDesk) {
+    const pitchItem = {
+      id: "77a88b12-99d4-482f-b12a-89a319f39001",
+      label: "Pitch Desk",
+      href: "/pitch-desk",
+      order_index: 4,
+      is_cta: false,
+      is_active: true,
+      open_new_tab: false
+    };
+    // Insert at index 4 (or before contact)
+    const insertIdx = Math.min(4, items.length);
+    items.splice(insertIdx, 0, pitchItem);
+  }
+
+  return items;
 });
 
 export const getFooterLinks = cache(async () => {
