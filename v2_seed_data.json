@@ -29,9 +29,10 @@
     { "label": "About Us", "href": "/about", "order_index": 1 },
     { "label": "Services", "href": "/services", "order_index": 2 },
     { "label": "Portfolio", "href": "/portfolio", "order_index": 3 },
-    { "label": "Blogs", "href": "/blog", "order_index": 4 },
-    { "label": "Contact Us", "href": "/contact", "order_index": 5 },
-    { "label": "Let's Talk", "href": "/contact", "order_index": 6, "is_cta": true }
+    { "label": "Pitch Desk", "href": "/pitch-desk", "order_index": 4 },
+    { "label": "Blogs", "href": "/blog", "order_index": 5 },
+    { "label": "Contact Us", "href": "/contact", "order_index": 6 },
+    { "label": "Let's Talk", "href": "/contact", "order_index": 7, "is_cta": true }
   ],
   "footer_links": [
     { "column_name": "company", "label": "Home", "href": "/", "order_index": 0 },

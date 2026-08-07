@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,36 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@iris/*": [
+        "./quantifyre-iris/src/*"
+      ],
+      "@/components/ui/animated-number": [
+        "./quantifyre-iris/src/components/ui/animated-number"
+      ],
+      "@/components/ui/chip": [
+        "./quantifyre-iris/src/components/ui/chip"
+      ],
+      "@/components/ui/geo-fence-simulator": [
+        "./quantifyre-iris/src/components/ui/geo-fence-simulator"
+      ],
+      "@/components/ui/header-ticker": [
+        "./quantifyre-iris/src/components/ui/header-ticker"
+      ],
+      "@/components/ui/roi-calculator": [
+        "./quantifyre-iris/src/components/ui/roi-calculator"
+      ],
+      "@/components/ui/section-wrapper": [
+        "./quantifyre-iris/src/components/ui/section-wrapper"
+      ],
+      "@/components/ui/stat-card": [
+        "./quantifyre-iris/src/components/ui/stat-card"
+      ],
+      "@/components/three/*": [
+        "./quantifyre-iris/src/components/three/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
@@ -27,8 +60,14 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "scripts", "*.ts"]
+  "exclude": [
+    "node_modules",
+    "scripts",
+    "quantifyre-iris/src/app",
+    ".next/types/validator.ts",
+    "*.ts"
+  ]
 }

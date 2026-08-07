@@ -305,3 +305,20 @@ main {
   -webkit-text-fill-color: transparent;
   animation: text-shimmer 3s linear infinite;
 }
+
+/* Pitch Deck Utilities */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7C3AED 30%, #F97316 70%, transparent);
+  opacity: 0.3;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.font-display {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
