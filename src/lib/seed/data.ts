@@ -46,20 +46,20 @@ export const SEED_DATA = {
     {
       "id": "cd1eab5b-8f43-4cb5-b880-f04ff74cccaf",
       "key": "email",
-      "value": "Info.endlessinfosys@gmail.com",
-      "updated_at": "2026-05-14T10:14:33.516893+00:00"
+      "value": "info@quantifyrellp.space",
+      "updated_at": "2026-08-07T10:00:00.000000+00:00"
     },
     {
       "id": "b75ba8aa-23aa-4551-bb0e-3b6ca398e017",
       "key": "phone_primary",
-      "value": "+91 6356195625",
-      "updated_at": "2026-05-14T10:14:33.516893+00:00"
+      "value": "+91 7383095625",
+      "updated_at": "2026-08-07T10:00:00.000000+00:00"
     },
     {
       "id": "01e2d6c3-9333-48b9-a79b-474e371eeacd",
       "key": "phone_alternate",
-      "value": "+91 7778095625",
-      "updated_at": "2026-05-14T10:14:33.516893+00:00"
+      "value": "+91 6356195625",
+      "updated_at": "2026-08-07T10:00:00.000000+00:00"
     },
     {
       "id": "7f0acc8b-2c10-43fb-87b6-22ee664d6e62",

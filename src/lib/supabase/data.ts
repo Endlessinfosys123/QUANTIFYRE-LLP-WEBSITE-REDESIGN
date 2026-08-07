@@ -7,7 +7,11 @@ export const getSiteConfig = cache(async () => {
     .from('site_config')
     .select('*');
   
-  const config: Record<string, string> = {};
+  const config: Record<string, string> = {
+    email: "info@quantifyrellp.space",
+    phone_primary: "+91 7383095625",
+    phone_alternate: "+91 6356195625"
+  };
   data?.forEach(item => {
     config[item.key] = item.value;
   });
