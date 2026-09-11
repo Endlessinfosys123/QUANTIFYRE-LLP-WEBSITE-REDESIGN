@@ -7,7 +7,7 @@ import { useRef, ReactNode } from "react";
 /* ─── Fade Up — most common scroll reveal ──────────────────── */
 export function FadeUp({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, y: 40 }}
@@ -22,7 +22,7 @@ export function FadeUp({ children, delay = 0, className = "" }: { children: Reac
 /* ─── Fade In Left ─────────────────────────────────────────── */
 export function FadeLeft({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, x: -50 }}
@@ -37,7 +37,7 @@ export function FadeLeft({ children, delay = 0, className = "" }: { children: Re
 /* ─── Fade In Right ────────────────────────────────────────── */
 export function FadeRight({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, x: 50 }}
@@ -52,7 +52,7 @@ export function FadeRight({ children, delay = 0, className = "" }: { children: R
 /* ─── Scale In ─────────────────────────────────────────────── */
 export function ScaleIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, scale: 0.85 }}
@@ -67,7 +67,7 @@ export function ScaleIn({ children, delay = 0, className = "" }: { children: Rea
 /* ─── Stagger Children ─────────────────────────────────────── */
 export function StaggerContainer({ children, className = "", stagger = 0.1 }: { children: ReactNode; className?: string; stagger?: number }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial="hidden"
@@ -194,7 +194,7 @@ export function ScrollProgressBar() {
 /* ─── Blur Reveal ─── text blurs in beautifully ───────────── */
 export function BlurReveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, filter: "blur(12px)", y: 20 }}
@@ -269,7 +269,7 @@ export function TypewriterText({ text, delay = 0, className = "" }: { text: stri
 /* ─── Slide Up Fade ─── smooth section entrance ────────────── */
 export function SlideUp({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   return (
     <motion.div ref={ref} className={className}
       initial={{ opacity: 0, y: 60, scale: 0.97 }}

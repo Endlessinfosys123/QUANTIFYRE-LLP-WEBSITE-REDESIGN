@@ -108,7 +108,7 @@ export function CustomCursor() {
           scale: isClicking ? 0.85 : 1,
           background: isHovering
             ? "rgba(34,197,94,0.08)"
-            : "transparent",
+            : "rgba(34,197,94,0)",
         }}
         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       />

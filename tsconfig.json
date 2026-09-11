@@ -68,6 +68,8 @@
     "scripts",
     "quantifyre-iris/src/app",
     ".next/types/validator.ts",
+    ".next/dev/types/validator.ts",
+    ".next/dev/types/**/validator.ts",
     "*.ts"
   ]
 }

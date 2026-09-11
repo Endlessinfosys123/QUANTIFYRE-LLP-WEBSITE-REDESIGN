@@ -24,10 +24,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     service = await getServiceBySlug(slug);
   } catch (e) {}
 
-  if (!service) notFound();
-
   // Pull rich static content for this service
   const detail = getServiceDetail(slug);
+
+  if (!service) {
+    const fallbackTitle = slug.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    service = {
+      title: fallbackTitle,
+      slug: slug,
+      description: detail.subHeadline,
+      content: detail.overview,
+      detail_page_h1: detail.headline,
+      detail_page_subtext: detail.subHeadline,
+      detail_page_badge: "Core Service"
+    };
+  }
 
   // DB data takes priority over static fallback where it exists
   const pageH1 = service.detail_page_h1 || service.title || detail.headline;

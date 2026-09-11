@@ -57,7 +57,7 @@ export const Portfolio = ({ data }: { data?: any[] }) => {
                  <motion.div 
                    initial={{ opacity: 0, scale: 0.95, rotateY: isEven ? 10 : -10 }}
                    whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
-                   viewport={{ once: true, margin: "-100px" }}
+                   viewport={{ once: true }}
                    transition={{ duration: 0.8, ease: "easeOut" }}
                    className="w-full lg:w-3/5 perspective-1000"
                  >

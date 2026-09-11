@@ -25,6 +25,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   let project: any = null;
   try { project = await getProjectBySlug(slug); } catch (e) {}
+  
+  if (!project) {
+    const { PROJECTS } = await import("@/lib/constants");
+    const match = PROJECTS.find(p => String(p.id) === slug || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug);
+    if (match) {
+      project = {
+        title: match.title,
+        slug: slug,
+        description: match.description,
+        client_name: match.industry + " Enterprise",
+        project_year: "2024",
+        category: match.industry,
+        technologies: match.tech,
+        thumbnail_url: match.image,
+        content: `Case study for ${match.title}. High-performance software engineering solution delivered by QUANTIFYRE LLP.`
+      };
+    }
+  }
+
   if (!project) notFound();
 
   const techStack = Array.isArray(project.technologies) ? project.technologies

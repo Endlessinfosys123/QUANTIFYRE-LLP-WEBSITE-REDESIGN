@@ -30,7 +30,7 @@ export const ConditionalLayout = ({
   return (
     <>
       <Navbar items={navItems} config={config} services={services} />
-      <main className="flex-grow">{children}</main>
+      <main className="flex-grow relative z-10">{children}</main>
       <Footer links={footerLinks} config={config} />
     </>
   );

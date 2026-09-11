@@ -163,13 +163,22 @@ export default async function BlogPage() {
 
             {/* Right: Image */}
             <div className="lg:w-1/2 relative aspect-square lg:aspect-auto border-l border-emerald-50 bg-white p-4">
-               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-emerald-100">
-                  <Image
-                    src={featuredPost.cover_image}
-                    alt={featuredPost.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-1000"
-                  />
+               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-emerald-100 flex items-center justify-center bg-emerald-50/50 min-h-[280px]">
+                  {featuredPost.cover_image ? (
+                    <Image
+                      src={featuredPost.cover_image}
+                      alt={featuredPost.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center text-center p-8 space-y-3">
+                      <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-black text-2xl">
+                        Q
+                      </div>
+                      <span className="text-xs font-black uppercase tracking-widest text-primary">Technical Insight</span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-emerald-500/3 pointer-events-none" />
                </div>
             </div>

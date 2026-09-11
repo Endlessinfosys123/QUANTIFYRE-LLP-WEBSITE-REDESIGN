@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import { useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { SplashScreen } from "@/components/ui/SplashScreen";
 
 export function SplashProvider({ 
@@ -11,23 +12,34 @@ export function SplashProvider({
   children: React.ReactNode;
   config?: Record<string, any>;
 }) {
-  const [showSplash, setShowSplash] = useState(true);
+  const pathname = usePathname();
+  const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
-    // Check if the splash screen has already been shown in this session
-    const hasShown = sessionStorage.getItem("hasShownSplash");
-    if (hasShown) {
-      setShowSplash(false);
-      document.body.style.overflow = "";
-    } else {
-      document.body.style.overflow = "hidden";
+    // Only show splash screen once per session and only on root page
+    if (pathname === "/" && typeof window !== "undefined") {
+      const hasShown = sessionStorage.getItem("hasShownSplash");
+      if (!hasShown) {
+        setShowSplash(true);
+        document.body.style.overflow = "hidden";
+        return;
+      }
     }
-  }, []);
+    document.body.style.overflow = "";
+  }, [pathname]);
 
   const handleComplete = useCallback(() => {
     setShowSplash(false);
-    sessionStorage.setItem("hasShownSplash", "true");
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("hasShownSplash", "true");
+    }
     document.body.style.overflow = "";
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, []);
 
   return (

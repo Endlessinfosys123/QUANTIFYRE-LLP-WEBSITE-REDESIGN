@@ -14,8 +14,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -73,16 +74,18 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       </section>
 
       {/* Featured Image */}
-      <section className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3 }}
-          className="relative aspect-[21/9] rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl"
-        >
-          <Image src={post.cover_image} alt={post.title} fill className="object-cover" />
-        </motion.div>
-      </section>
+      {post.cover_image && (
+        <section className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.3 }}
+            className="relative aspect-[21/9] rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl"
+          >
+            <Image src={post.cover_image} alt={post.title} fill className="object-cover" />
+          </motion.div>
+        </section>
+      )}
 
       {/* Article Content */}
       <section className="section-padding">

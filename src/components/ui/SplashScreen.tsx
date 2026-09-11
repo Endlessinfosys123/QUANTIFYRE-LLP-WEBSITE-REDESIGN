@@ -409,18 +409,21 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   ];
 
   useEffect(() => {
-    const steps = [8, 20, 35, 48, 60, 72, 82, 91, 97, 100];
+    const steps = [20, 45, 70, 88, 100];
     let i = 0;
     const timer = setInterval(() => {
       if (i < steps.length) {
         setProgress(steps[i]);
-        setMsgIndex(i);
+        setMsgIndex(Math.min(i * 2, messages.length - 1));
         i++;
       } else {
         clearInterval(timer);
-        setTimeout(() => { setPhase("done"); setTimeout(onComplete, 550); }, 700);
+        setTimeout(() => { 
+          setPhase("done"); 
+          setTimeout(onComplete, 250); 
+        }, 300);
       }
-    }, 280);
+    }, 120);
     return () => clearInterval(timer);
   }, [onComplete]);
 

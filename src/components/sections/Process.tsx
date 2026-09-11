@@ -32,7 +32,7 @@ function ProcessStep({
   isLeft: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
   const Icon = iconMap[step.icon as keyof typeof iconMap] || Cpu;
 
   return (
