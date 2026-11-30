@@ -35,15 +35,28 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  if (
-    !user &&
+  const isAdminArea =
     request.nextUrl.pathname.startsWith('/admin') &&
     request.nextUrl.pathname !== '/admin/login'
-  ) {
-    // no user, potentially respond by redirecting the user to the login page
-    const url = request.nextUrl.clone()
-    url.pathname = '/admin/login'
-    return NextResponse.redirect(url)
+
+  if (isAdminArea) {
+    // Logged in is not enough: the email must be an active row in admin_users.
+    let allowed = false
+    if (user) {
+      const { data: isAdmin, error } = await supabase.rpc('is_admin')
+      allowed = !error && isAdmin === true
+      if (!allowed) await supabase.auth.signOut()
+    }
+
+    if (!allowed) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin/login'
+      url.search = user ? '?error=not_admin' : ''
+      const redirect = NextResponse.redirect(url)
+      // keep any cookie changes (e.g. sign-out) on the redirect response
+      supabaseResponse.cookies.getAll().forEach((c) => redirect.cookies.set(c))
+      return redirect
+    }
   }
 
   // IMPORTANT: You *must* return the supabaseResponse object as it is. If you're

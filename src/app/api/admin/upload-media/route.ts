@@ -1,14 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/lib/auth"
+import { requireAdmin } from "@/lib/admin-auth"
 import { supabaseAdmin } from "@/lib/supabase-admin"
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
-    if (!session) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+    const auth = await requireAdmin()
+    if (!auth.ok) return auth.response
 
     const formData = await req.formData()
     const file = formData.get("file") as File
@@ -50,7 +47,7 @@ export async function POST(req: NextRequest) {
       url: urlData.publicUrl,
       file_type: file.type,
       file_size: file.size,
-      uploaded_by: session.user?.email || "admin",
+      uploaded_by: auth.user.email || "admin",
     })
 
     if (dbError) {
