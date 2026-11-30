@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
 import { runSeed } from '@/lib/seed/runner';
-import { createClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin-auth';
 
 export async function POST(req: Request) {
   const logs: string[] = [];
   try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdmin();
+    if (!auth.ok) return auth.response;
 
     logs.push("🔑 Authentication verified.");
     logs.push("🛰️ Starting upsert operation on 22 tables...");

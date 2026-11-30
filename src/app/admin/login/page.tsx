@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -8,14 +8,18 @@ import { Shield, AlertCircle, LogIn, ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 
 export default function LoginPage() {
-  const [mode, setMode] = useState<"login" | "register">("login");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
   const router = useRouter();
   const supabase = createClient();
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("error") === "not_admin") {
+      setError("This account does not have admin access.");
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,37 +27,16 @@ export default function LoginPage() {
     setError("");
 
     try {
-      if (mode === "login") {
-        const { error: authError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-        if (authError) {
-          setError(authError.message);
-        } else {
-          router.push("/admin/dashboard");
-          router.refresh();
-        }
+      if (authError) {
+        setError(authError.message);
       } else {
-        // Registration Logic
-        const { error: signUpError } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullName,
-              role: 'admin' // Default to admin for now, or use a separate table
-            }
-          }
-        });
-
-        if (signUpError) {
-          setError(signUpError.message);
-        } else {
-          setError("Registration successful! Please check your email for verification if enabled, or sign in now.");
-          setMode("login");
-        }
+        router.push("/admin/dashboard");
+        router.refresh();
       }
     } catch (err) {
       setError("An unexpected error occurred.");
@@ -95,32 +78,14 @@ export default function LoginPage() {
           <div className="p-8">
             <div className="space-y-1 mb-8">
               <h2 className="text-xl font-black text-white">
-                {mode === "login" ? "System Access" : "Create Account"}
+                System Access
               </h2>
               <p className="text-sm text-[#A0A0B0] font-medium">
-                {mode === "login" 
-                  ? "Authentication required to access the AI core." 
-                  : "Register a new identity to manage the system."}
+                Authentication required to access the AI core.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              {mode === "register" && (
-                <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-[#A0A0B0] ml-1">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="John Doe"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full h-12 bg-[#0A0A0F] border border-[#1E1E2E] rounded-xl px-4 text-sm focus:outline-none focus:border-[#6C3FEF] transition-colors placeholder:text-[#3F3F46]"
-                    required
-                  />
-                </div>
-              )}
-
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-[#A0A0B0] ml-1">
                   Email Identity
@@ -173,24 +138,12 @@ export default function LoginPage() {
                   <Loader2 size={18} className="animate-spin" />
                 ) : (
                   <>
-                    {mode === "login" ? "Sign In to Dashboard" : "Create Identity"}
+                    Sign In to Dashboard
                     <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMode(mode === "login" ? "register" : "login");
-                  setError("");
-                }}
-                className="w-full text-center text-[10px] font-black text-[#A0A0B0] uppercase tracking-widest hover:text-[#6C3FEF] transition-colors"
-              >
-                {mode === "login" 
-                  ? "Don't have an account? Register identity" 
-                  : "Already have an identity? Sign in"}
-              </button>
             </form>
           </div>
 

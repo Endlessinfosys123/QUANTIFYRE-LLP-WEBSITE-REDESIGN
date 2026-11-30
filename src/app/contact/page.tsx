@@ -51,6 +51,7 @@ export default function ContactPage() {
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [selectedCountry, setSelectedCountry] = useState(COUNTRY_CODES[0]);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [form, setForm] = useState({
     name: "", email: "", phone: "", message: "", services: [] as string[]
   });
@@ -69,23 +70,24 @@ export default function ContactPage() {
     setFormState("loading");
     
     try {
-      const { createClient } = await import("@/lib/supabase/client");
-      const supabase = createClient();
-      
-      const { error } = await supabase.from('contact_inquiries').insert({
-        full_name: form.name,
-        email: form.email,
-        phone: `${selectedCountry.code}${form.phone}`,
-        project_details: form.message,
-        services_interested: form.services,
-        status: 'new'
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone ? `${selectedCountry.code}${form.phone}` : "",
+          message: form.message,
+          services: form.services,
+          website: honeypot,
+        }),
       });
-
-      if (error) throw error;
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(result.error || "Submission failed");
       setFormState("success");
     } catch (err) {
       console.error("Submission error:", err);
-      alert("Failed to send inquiry. Please try again.");
+      alert(err instanceof Error && err.message ? err.message : "Failed to send inquiry. Please try again.");
       setFormState("idle");
     }
   };
@@ -343,6 +345,17 @@ export default function ContactPage() {
                     onSubmit={handleSubmit}
                     className="bg-white rounded-[2.5rem] border-2 border-border shadow-2xl overflow-hidden"
                   >
+                    {/* Honeypot for spam bots — hidden from real users */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                    />
                     {/* Form top bar */}
                     <div className="px-10 pt-8 pb-6 border-b-2 border-border bg-surface/50 flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -525,7 +538,7 @@ export default function ContactPage() {
                       </motion.button>
 
                       <p className="text-center text-xs text-text-secondary font-semibold">
-                        🔒 End-to-end encrypted &nbsp;·&nbsp; No spam, ever &nbsp;·&nbsp; NDA available on request
+                        🔒 Sent securely over HTTPS &nbsp;·&nbsp; No spam, ever &nbsp;·&nbsp; NDA available on request
                       </p>
                     </div>
                   </motion.form>
